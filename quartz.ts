@@ -4,6 +4,7 @@ import { PageTypeDispatcher } from "./quartz/plugins/pageTypes"
 import { enforceExplicitPublish } from "./custom/publish"
 import { GitDates } from "./custom/gitDates"
 import LicenseFooter from "./custom/LicenseFooter"
+import AiBadge from "./custom/AiBadge"
 import { StaticFiles } from "./custom/staticFiles"
 
 // Explorer: 50 random top-level entries in random order, to encourage exploring.
@@ -33,6 +34,14 @@ export const layout = await loadQuartzLayout()
 for (const pageLayout of [layout.defaults, ...Object.values(layout.byPageType)]) {
   pageLayout.footer = [LicenseFooter, ...(pageLayout.footer ?? [])]
 }
+
+// "AI-generated" badge below the title and meta of notes that contain an [!ai] callout
+// (it renders nothing on other notes). Each page type has its own full layout, so add it to "content".
+const contentLayout = (layout.byPageType.content ??= {})
+contentLayout.beforeBody = [
+  ...(contentLayout.beforeBody ?? layout.defaults.beforeBody ?? []),
+  AiBadge,
+]
 
 // loadQuartzConfig() builds the page dispatcher from its own copy of the layout,
 // so replace it with one that uses the customised layout above.
