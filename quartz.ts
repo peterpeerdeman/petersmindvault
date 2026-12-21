@@ -6,6 +6,7 @@ import { GitDates } from "./custom/gitDates"
 import LicenseFooter from "./custom/LicenseFooter"
 import AiBadge from "./custom/AiBadge"
 import { StaticFiles } from "./custom/staticFiles"
+import { cacheOgImages } from "./custom/ogImageCache"
 
 // Explorer: 50 random top-level entries in random order, to encourage exploring.
 // These functions are serialised to the client, so keep them self-contained.
@@ -45,11 +46,13 @@ contentLayout.beforeBody = [
 
 // loadQuartzConfig() builds the page dispatcher from its own copy of the layout,
 // so replace it with one that uses the customised layout above.
-// Also swap the built-in Static emitter for one that doesn't apply the vault's ignorePatterns.
+// Also swap the built-in Static emitter for one that doesn't apply the vault's ignorePatterns,
+// and cache the og-image plugin's images between builds (custom/ogImageCache.ts).
 config.plugins.emitters = [
   ...config.plugins.emitters
     .filter((e) => e.name !== "PageTypeDispatcher")
-    .map((e) => (e.name === "Static" ? StaticFiles() : e)),
+    .map((e) => (e.name === "Static" ? StaticFiles() : e))
+    .map((e) => (e.name === "CustomOgImages" ? cacheOgImages(e) : e)),
   PageTypeDispatcher({ defaults: layout.defaults, byPageType: layout.byPageType }),
 ]
 
