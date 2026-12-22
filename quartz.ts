@@ -6,6 +6,7 @@ import { GitDates } from "./custom/gitDates"
 import LicenseFooter from "./custom/LicenseFooter"
 import AiBadge from "./custom/AiBadge"
 import { StaticFiles } from "./custom/staticFiles"
+import { skipUnpublishedNotes } from "./custom/skipUnpublished"
 
 // Explorer: 50 random top-level entries in random order, to encourage exploring.
 // These functions are serialised to the client, so keep them self-contained.
@@ -27,6 +28,8 @@ componentRegistry.setOptionOverrides("explorer", explorerOverrides)
 
 const config = enforceExplicitPublish(await loadQuartzConfig())
 config.plugins.transformers.push(GitDates())
+// Don't parse notes that certainly lack publish: true (the publish filters still run).
+await skipUnpublishedNotes(config)
 
 export const layout = await loadQuartzLayout()
 
