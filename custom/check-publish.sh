@@ -23,10 +23,19 @@ if find "$out" -iname "*leak*" -o -iname "*secret*" -o -iname "*.canvas" -o -ina
   fail=1
 fi
 published=$(grep -rlE "PUBLIC_OK_[0-9]" "$out" --include="*.html" | wc -l | tr -d ' ')
-if [ "$published" -ne 4 ]; then
-  echo "FAIL: expected 4 published notes with PUBLIC_OK markers, found $published"
+if [ "$published" -ne 7 ]; then
+  echo "FAIL: expected 7 published notes with PUBLIC_OK markers, found $published"
   fail=1
 fi
+
+# The note text must be in the page body, not only in <head> (meta description): a broken
+# component renderer (e.g. an incompatible preact) leaves the body empty but keeps the marker.
+while IFS= read -r page; do
+  if ! tr '\n' ' ' < "$page" | grep -oE "<article[^>]*>.*</article>" | grep -qE "PUBLIC_OK_[0-9]"; then
+    echo "FAIL: ${page#"$out"/} has no note text inside <article>"
+    fail=1
+  fi
+done < <(grep -rlE "PUBLIC_OK_[0-9]" "$out" --include="*.html")
 
 [ "$fail" -eq 0 ] && echo "OK: only publish: true notes were emitted ($published notes)"
 exit "$fail"

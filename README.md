@@ -32,6 +32,8 @@ deploy manually:
 - code-level overrides (publish guard, git created dates, licence footer, explorer sort,
   static files): `quartz.ts` and `custom/`
 - migration log from the v4 fork: `MIGRATION.md`
+- build speed: notes without `publish: true` aren't parsed (`custom/skipUnpublished.ts`; set
+  `QUARTZ_PARSE_ALL=1` to parse everything), og-image caches its images in `quartz/.quartz-cache/og-images`
 
 # based on Quartz v5
 
