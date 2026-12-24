@@ -5,7 +5,11 @@ type HastNode = { type: string; properties?: Record<string, unknown>; children?:
 /** True if the rendered page contains an Obsidian `> [!ai]` callout. */
 function hasAiCallout(node: HastNode | undefined): boolean {
   if (!node) return false
-  if (node.type === "element" && node.properties?.dataCallout === "ai") return true
+  // hast spells data-* attributes as dataCallout, but obsidian-flavored-markdown 2.6 sets
+  // "data-callout" directly: accept both.
+  const props = node.properties
+  if (node.type === "element" && (props?.dataCallout === "ai" || props?.["data-callout"] === "ai"))
+    return true
   return (node.children ?? []).some(hasAiCallout)
 }
 
