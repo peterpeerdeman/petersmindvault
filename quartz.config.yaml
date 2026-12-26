@@ -84,6 +84,9 @@ plugins:
     options:
       enableInHtmlEmbed: true
       enableCheckbox: true
+      # A single line break inside a paragraph renders as a space, as before Quartz 5.1
+      # (OFM 2.0 default: <br>, as in Obsidian's reading view).
+      strictLineBreaks: true
     order: 30
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
