@@ -22,6 +22,11 @@ if find "$out" -iname "*leak*" -o -iname "*secret*" -o -iname "*.canvas" -o -ina
   echo "FAIL: unpublished files emitted (see above)"
   fail=1
 fi
+# Images: one embedded by a published note must be published (it shows on the page).
+if [ ! -f "$out/attachments/public-pic.png" ]; then
+  echo "FAIL: attachments/public-pic.png (embedded by a published note) is missing"
+  fail=1
+fi
 published=$(grep -rlE "PUBLIC_OK_[0-9]" "$out" --include="*.html" | wc -l | tr -d ' ')
 if [ "$published" -ne 7 ]; then
   echo "FAIL: expected 7 published notes with PUBLIC_OK markers, found $published"
