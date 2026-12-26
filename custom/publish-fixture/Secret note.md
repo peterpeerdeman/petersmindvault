@@ -8,3 +8,5 @@ LEAK_BODY_NOFM
 
 ## Hidden heading
 LEAK_HEADING
+
+Private image: ![[LEAK_private-pic.png]]

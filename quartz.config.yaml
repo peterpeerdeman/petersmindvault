@@ -9,6 +9,9 @@ configuration:
     tagId: G-GC0QW13BY3
   locale: en-US
   baseUrl: notes.peterpeerdeman.nl
+  # Only copy images and files that published pages link to or embed, so files used only by
+  # unpublished notes stay private (custom/check-publish.sh tests this).
+  publishAssets: referenced
   ignorePatterns:
     - private
     - templates
