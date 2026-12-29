@@ -3,7 +3,10 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    # Skip releases younger than a week: most bad or hijacked releases are pulled by then.
+    cooldown:
+      default-days: 7
     # Plugins declare these as peer dependencies (preact by 42 plugins, vfile by 15), so a
     # major bump here passes `npm ci` but breaks plugins at runtime (#2586). Upgrade them
     # deliberately, together with the plugins.
@@ -34,10 +37,22 @@ updates:
           - "@quartz-community/*"
           - "@quartz-themes/*"
           - "typescript"
+        # Majors get a PR of their own, so they cannot hold up minor and patch updates.
+        update-types:
+          - "minor"
+          - "patch"
+      # Security fixes come right away (schedule and cooldown do not apply), in one PR.
+      security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    # Skip releases younger than a week: most bad or hijacked releases are pulled by then.
+    cooldown:
+      default-days: 7
     groups:
       ci-dependencies:
         applies-to: "version-updates"
